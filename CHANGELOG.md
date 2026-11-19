@@ -1,3 +1,7 @@
+
+
+## [Unreleased]
+
 ## 0.2.4
 
 - Broaden Dart SDK constraint from `^3.11.3` to `">=3.0.0"` for compatibility with a wider range of Flutter versions.
