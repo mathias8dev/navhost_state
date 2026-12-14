@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navhost_state/navhost_state.dart';
+
+import 'helpers.dart';
 
 void main() {
   group('Rx', () {
@@ -46,7 +48,7 @@ void main() {
       final count = 0.obs;
 
       await tester.pumpWidget(
-        MaterialApp(home: Obs(() => Text('${count.value}'))),
+        stateTestApp(home: Obs(() => Text('${count.value}'))),
       );
       expect(find.text('0'), findsOneWidget);
 
@@ -61,7 +63,7 @@ void main() {
       var builds = 0;
 
       await tester.pumpWidget(
-        MaterialApp(
+        stateTestApp(
             home: Obs(() {
           builds++;
           return Text('${count.value}');
@@ -81,7 +83,7 @@ void main() {
       final b = 0.obs;
       var builds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() {
           builds++;
           return Text('${a.value}-${b.value}');
@@ -102,7 +104,7 @@ void main() {
       final count = 0.obs;
       var builds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() {
           builds++;
           return Text('${count.value}');
@@ -129,7 +131,7 @@ void main() {
       var builds = 0;
 
       await tester.pumpWidget(
-        MaterialApp(
+        stateTestApp(
           home: Obs(() {
             builds++;
             return Text('count:${items.value.length}');
@@ -151,7 +153,7 @@ void main() {
       var builds = 0;
 
       await tester.pumpWidget(
-        MaterialApp(
+        stateTestApp(
           home: Obs(() {
             builds++;
             return Text('count:${items.value.length}');
@@ -171,7 +173,7 @@ void main() {
       var builds = 0;
 
       await tester.pumpWidget(
-        MaterialApp(
+        stateTestApp(
           home: Obs(() {
             builds++;
             return Text('keys:${data.value.keys.join(',')}');

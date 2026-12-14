@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Verify support for NavHost 1.x and keep support for NavHost 0.3.x.
+- Migrate the example app to `material_ui`. The state library retains its
+  existing Flutter and Dart SDK constraints.
+
 ## 0.2.4
 
 - Broaden Dart SDK constraint from `^3.11.3` to `">=3.0.0"` for compatibility with a wider range of Flutter versions.

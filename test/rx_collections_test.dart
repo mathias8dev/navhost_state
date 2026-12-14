@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navhost_state/navhost_state.dart';
+
+import 'helpers.dart';
 
 void main() {
   group('RxList', () {
     testWidgets('add triggers rebuild', (tester) async {
       final items = RxList<String>();
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${items.value.length}')),
       ));
       expect(find.text('0'), findsOneWidget);
@@ -20,7 +22,7 @@ void main() {
     testWidgets('remove triggers rebuild', (tester) async {
       final items = RxList(['a', 'b', 'c']);
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${items.value.length}')),
       ));
       expect(find.text('3'), findsOneWidget);
@@ -33,7 +35,7 @@ void main() {
     testWidgets('clear triggers rebuild', (tester) async {
       final items = RxList([1, 2, 3]);
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text(items.isEmpty ? 'empty' : 'filled')),
       ));
       expect(find.text('filled'), findsOneWidget);
@@ -53,7 +55,7 @@ void main() {
     testWidgets('[]= triggers rebuild', (tester) async {
       final scores = RxMap<String, int>();
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${scores.value.length}')),
       ));
       expect(find.text('0'), findsOneWidget);
@@ -66,7 +68,7 @@ void main() {
     testWidgets('remove triggers rebuild', (tester) async {
       final scores = RxMap({'Alice': 10, 'Bob': 20});
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${scores.value.length}')),
       ));
       expect(find.text('2'), findsOneWidget);
@@ -81,7 +83,7 @@ void main() {
     testWidgets('add triggers rebuild', (tester) async {
       final selected = RxSet<int>();
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${selected.value.length}')),
       ));
       expect(find.text('0'), findsOneWidget);

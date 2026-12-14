@@ -36,14 +36,20 @@ Reactive state management for [navhost](https://github.com/mathias8dev/navhost).
 
 ```yaml
 dependencies:
-  navhost: ^latest
-  navhost_state: ^latest
+  navhost: ^1.0.0
+  navhost_state: ^0.2.5
+  material_ui: ^1.13.0
 ```
 
 ```dart
 import 'package:navhost/navhost.dart';
 import 'package:navhost_state/navhost_state.dart';
 ```
+
+Use `MaterialApp` from `material_ui` with NavHost 1.x. Apps using the SDK
+Material library can pair `navhost_state` with `navhost: ^0.3.3`.
+The state and ViewModel APIs work with both NavHost versions.
+
 
 ## Core concepts
 

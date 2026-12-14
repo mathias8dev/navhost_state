@@ -1,6 +1,16 @@
 import 'package:flutter/widgets.dart';
 import 'package:navhost_state/navhost_state.dart';
 
+Widget stateTestApp({required Widget home}) => WidgetsApp(
+      color: const Color(0xFF000000),
+      home: home,
+      pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            builder(context),
+      ),
+    );
+
 class TestViewModel extends ChangeNotifier {
   static int instanceCount = 0;
   static int disposeCount = 0;
