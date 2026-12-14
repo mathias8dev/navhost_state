@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  navhost: ">=0.1.4"
+  navhost: ">=0.1.4 <2.0.0"
   collection: ^1.18.0
 
 dev_dependencies:
