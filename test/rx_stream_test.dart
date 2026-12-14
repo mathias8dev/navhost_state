@@ -1,8 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navhost_state/navhost_state.dart';
+
+import 'helpers.dart';
 
 void main() {
   group('toStream / fromStream', () {
@@ -40,7 +42,7 @@ void main() {
       final controller = StreamController<int>();
       final rx = fromStream(controller.stream, initial: 0);
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${rx.value}')),
       ));
       expect(find.text('0'), findsOneWidget);

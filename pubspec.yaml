@@ -1,6 +1,6 @@
 name: navhost_state
 description: Reactive state management extensions for navhost — .obs values, Obs auto-tracking widget, ViewModelBuilder, and Listen.
-version: 0.2.4
+version: 0.2.5
 homepage: https://github.com/mathias8dev/navhost_state
 repository: https://github.com/mathias8dev/navhost_state
 
@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  navhost: ">=0.1.4"
+  navhost: ">=0.1.4 <2.0.0"
   collection: ^1.18.0
 
 dev_dependencies:

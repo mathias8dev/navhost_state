@@ -1,14 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navhost/navhost.dart';
 import 'package:navhost_state/navhost_state.dart';
+
+import 'helpers.dart';
 
 void main() {
   group('Obs widget', () {
     testWidgets('rebuilds when Rx value changes', (tester) async {
       final count = 0.obs;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${count.value}', textDirection: TextDirection.ltr)),
       ));
       expect(find.text('0'), findsOneWidget);
@@ -23,7 +25,7 @@ void main() {
       final unrelated = 0.obs;
       var buildCount = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() {
           buildCount++;
           return Text('${count.value}', textDirection: TextDirection.ltr);
@@ -40,7 +42,7 @@ void main() {
       final show = true.obs;
       final count = 0.obs;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text(
               show.value ? 'count:${count.value}' : 'hidden',
               textDirection: TextDirection.ltr,
@@ -57,7 +59,7 @@ void main() {
       expect(find.text('hidden'), findsOneWidget);
 
       var buildAfterHide = 0;
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() {
           buildAfterHide++;
           return Text(
@@ -79,7 +81,7 @@ void main() {
       var outerBuilds = 0;
       var innerBuilds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() {
           outerBuilds++;
           return Column(children: [
@@ -108,7 +110,7 @@ void main() {
       final count = 0.obs;
       var builds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() {
           builds++;
           return Text('${count.value}');
@@ -126,7 +128,7 @@ void main() {
       var buildsA = 0;
       var buildsB = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Column(children: [
           Obs(() {
             buildsA++;
@@ -154,7 +156,7 @@ void main() {
       final count = 0.obs;
       var innerBuilds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => show.value
             ? Obs(() {
                 innerBuilds++;
@@ -177,7 +179,7 @@ void main() {
     testWidgets('rapid successive changes apply correctly', (tester) async {
       final count = 0.obs;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${count.value}')),
       ));
       expect(find.text('0'), findsOneWidget);
@@ -195,7 +197,7 @@ void main() {
       final second = 'B'.obs;
       var builds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() {
           builds++;
           return Text('${first.value}-${second.value}');
@@ -218,7 +220,7 @@ void main() {
     testWidgets('Rx with nullable type', (tester) async {
       final name = Rx<String?>(null);
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text(name.value ?? 'none')),
       ));
       expect(find.text('none'), findsOneWidget);
@@ -243,7 +245,7 @@ void main() {
         ],
       );
 
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       expect(find.text('home:0'), findsOneWidget);
 
@@ -265,7 +267,7 @@ void main() {
     testWidgets('rebuilds when Rx value changes', (tester) async {
       final count = 0.obs;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: ObsBuilder(builder: (context) => Text('${count.value}')),
       ));
       expect(find.text('0'), findsOneWidget);
@@ -280,7 +282,7 @@ void main() {
       final unrelated = 0.obs;
       var buildCount = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: ObsBuilder(builder: (context) {
           buildCount++;
           return Text('${count.value}');
@@ -293,31 +295,33 @@ void main() {
       expect(buildCount, 1);
     });
 
-    testWidgets('BuildContext is accessible and reflects correct theme',
-        (tester) async {
+    testWidgets('BuildContext inherits the surrounding text style', (tester) async {
       final label = 'hello'.obs;
+      const style = TextStyle(fontSize: 24);
 
-      await tester.pumpWidget(MaterialApp(
-        theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
-        home: ObsBuilder(
-          builder: (context) => Text(
-            label.value,
-            style: Theme.of(context).textTheme.bodyMedium,
+      await tester.pumpWidget(stateTestApp(
+        home: DefaultTextStyle(
+          style: style,
+          child: ObsBuilder(
+            builder: (context) => Text(
+              label.value,
+              style: DefaultTextStyle.of(context).style,
+            ),
           ),
         ),
       ));
-      expect(find.text('hello'), findsOneWidget);
+      expect(tester.widget<Text>(find.text('hello')).style, style);
 
       label.value = 'world';
       await tester.pump();
-      expect(find.text('world'), findsOneWidget);
+      expect(tester.widget<Text>(find.text('world')).style, style);
     });
 
     testWidgets('same value assignment does not rebuild', (tester) async {
       final count = 0.obs;
       var builds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: ObsBuilder(builder: (context) {
           builds++;
           return Text('${count.value}');
@@ -335,7 +339,7 @@ void main() {
       final count = 0.obs;
       var innerBuilds = 0;
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => show.value
             ? ObsBuilder(builder: (context) {
                 innerBuilds++;

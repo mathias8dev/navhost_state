@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navhost_state/navhost_state.dart';
+
+import 'helpers.dart';
 
 void main() {
   group('computed', () {
@@ -43,7 +45,7 @@ void main() {
       final base = 1.obs;
       final doubled = computed(() => base.value * 2);
 
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(stateTestApp(
         home: Obs(() => Text('${doubled.value}')),
       ));
       expect(find.text('2'), findsOneWidget);

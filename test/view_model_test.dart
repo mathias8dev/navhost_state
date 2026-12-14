@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navhost/navhost.dart';
 import 'package:navhost_state/navhost_state.dart';
@@ -20,7 +20,7 @@ void main() {
       );
       LifecycleViewModel.reset();
 
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
 
       expect(LifecycleViewModel.initCount, 1);
@@ -39,7 +39,7 @@ void main() {
       );
       LifecycleViewModel.reset();
 
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
 
       nav.navigate('/detail');
@@ -67,7 +67,7 @@ void main() {
         ]),
       );
       TestViewModel.reset();
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       expect(find.text('count:0'), findsOneWidget);
       expect(TestViewModel.instanceCount, 1);
@@ -89,7 +89,7 @@ void main() {
         ]),
       );
       TestViewModel.reset();
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
 
       nav.navigate('/detail');
@@ -119,7 +119,7 @@ void main() {
         ]),
       );
       TestViewModel.reset();
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       nav.navigate('/a');
       await tester.pumpAndSettle();
@@ -148,7 +148,7 @@ void main() {
         ]),
       );
       TestViewModel.reset();
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
 
       nav.navigate('/detail');
@@ -178,7 +178,7 @@ void main() {
         ]),
       );
       TestViewModel.reset();
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
 
       nav.navigate('/a');
@@ -201,13 +201,13 @@ void main() {
                 factory: () => TestViewModel(),
                 builder: (context, vm, child) => Column(children: [
                   Text('count:${vm.count}'),
-                  ElevatedButton(onPressed: vm.increment, child: const Text('inc')),
+                  GestureDetector(onTap: vm.increment, child: const Text('inc')),
                 ]),
               )),
         ]),
       );
       TestViewModel.reset();
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       expect(find.text('count:0'), findsOneWidget);
 
@@ -229,7 +229,7 @@ void main() {
         ],
       );
       TestViewModel.reset();
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       expect(find.text('count:0'), findsOneWidget);
       expect(TestViewModel.instanceCount, 1);
@@ -248,7 +248,7 @@ void main() {
         ]),
       );
 
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       expect(find.text('count:0'), findsOneWidget);
 
@@ -269,7 +269,7 @@ void main() {
         ]),
       );
 
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       expect(PlainViewModel.instanceCount, 1);
 
@@ -290,7 +290,7 @@ void main() {
         ]),
       );
 
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
 
       nav.navigate('/detail');
@@ -315,7 +315,7 @@ void main() {
         ]),
       );
 
-      await tester.pumpWidget(MaterialApp(home: NavHost(navController: nav)));
+      await tester.pumpWidget(stateTestApp(home: NavHost(navController: nav)));
       await tester.pumpAndSettle();
       expect(find.text('count:0'), findsOneWidget);
 

@@ -4,19 +4,17 @@ publish_to: 'none'
 version: 1.0.0
 
 environment:
-  sdk: ^3.11.3
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
   navhost_state:
     path: ../
-  navhost: ">=0.1.7"
+  navhost: ^1.0.0
+  material_ui: ^1.13.0
   cupertino_icons: ^1.0.8
-
-dependency_overrides:
-  navhost:
-    path: ../../navhost
 
 dev_dependencies:
   flutter_test:
